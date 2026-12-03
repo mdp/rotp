@@ -32,6 +32,17 @@ RSpec.describe ROTP::Base32 do
     end
   end
 
+  describe '.encode' do
+    it 'returns an empty string for an empty input' do
+      expect(ROTP::Base32.encode('')).to eq ''
+    end
+
+    it 'round-trips bytes' do
+      expect(ROTP::Base32.encode('foobar')).to eq 'MZXW6YTBOI'
+      expect(ROTP::Base32.decode(ROTP::Base32.encode("\xff\x80".b))).to eq "\xff\x80".b
+    end
+  end
+
   describe '.decode' do
     context 'corrupt input data' do
       it 'raises a sane error' do
