@@ -30,6 +30,8 @@ module ROTP
 
       def encode(b)
         data = b.unpack('c*')
+        return String.new if data.empty?
+
         out = String.new
         buffer = data[0]
         idx = 1
