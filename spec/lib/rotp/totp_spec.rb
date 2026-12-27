@@ -16,6 +16,18 @@ RSpec.describe ROTP::TOTP do
       expect(token).to eq TEST_TOKEN
     end
 
+    context 'with a time in another zone' do
+      let(:now) { TEST_TIME.getlocal('+09:00') }
+
+      it 'does not change the time' do
+        expect { totp.at now }.not_to change(now, :utc_offset)
+      end
+
+      it 'accepts a frozen time' do
+        expect(totp.at(now.freeze)).to eq TEST_TOKEN
+      end
+    end
+
     context 'RFC compatibility' do
       let(:totp) { ROTP::TOTP.new('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ') }
 
