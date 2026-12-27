@@ -69,9 +69,7 @@ module ROTP
 
     # Ensure UTC int
     def timeint(time)
-      return time.to_i unless time.class == Time
-
-      time.utc.to_i
+      time.to_i
     end
 
     def timecode(time)
